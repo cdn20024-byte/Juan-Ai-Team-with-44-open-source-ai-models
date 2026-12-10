@@ -1,0 +1,56 @@
+{
+  "project_id": "nexgen-solar-nexgen-solar",
+  "customer": "NeXGen Solar",
+  "business": "NeXGen Solar",
+  "site_type": "custom",
+  "workspace": "/home/vboxuser/juan/workspaces/website_customers/nexgen-solar/nexgen-solar-nexgen-solar",
+  "created_at": "2026-12-07T09:55:51.538545+00:00",
+  "updated_at": "2026-12-09T09:44:39.366775+00:00",
+  "lifecycle": "awaiting_owner_review",
+  "publishing_enabled": false,
+  "deployment_enabled": false,
+  "external_communications_enabled": false,
+  "pages": [
+    "baterias",
+    "calculadora",
+    "como-funciona",
+    "contacto",
+    "galeria",
+    "index",
+    "instalacion-solar",
+    "nosotros",
+    "preguntas",
+    "zonas"
+  ],
+  "assigned_specialists": [
+    "01",
+    "02",
+    "03",
+    "12"
+  ],
+  "integrations": [
+    "website_factory",
+    "project_registry",
+    "mega_archive"
+  ],
+  "notes": [],
+  "deliverables": [
+    "index.html",
+    "pages/",
+    "assets/css/site.css",
+    "assets/js/site.js",
+    "assets/images/logo.svg",
+    "sitemap.xml",
+    "robots.txt",
+    "content/business-information-needed.md",
+    "deliverables/website-build-notes.md"
+  ],
+  "outstanding_inputs": [
+    "Official contact details and WhatsApp number",
+    "Verified service coverage by municipality",
+    "Verified company credentials, warranties, equipment and project photos",
+    "Approved privacy notice and backend before enabling quote submissions",
+    "Final domain and canonical URLs",
+    "Verified competitor research"
+  ]
+}
