@@ -2,7 +2,7 @@
 const dict={es:{},en:{}};
 let lang=localStorage.getItem("nexgen-lang")||"es";
 function apply(){document.documentElement.lang=lang;document.querySelectorAll("[data-es][data-en]").forEach(el=>{const value=el.dataset[lang];if(value!==undefined)el.textContent=value;});document.querySelectorAll("[data-lang]").forEach(el=>el.textContent=lang.toUpperCase());}
-document.querySelectorAll("[data-language-toggle]").forEach(b=>b.addEventListener("click",()=>{lang=lang==="es"?"en":"es";localStorage.setItem("nexgen-lang",lang);apply();}));
+document.querySelectorAll("[data-language-toggle]").forEach(b=>b.addEventListener("click",()=>{lang=lang==="es"?"en":"es";localStorage.setItem("nexgen-lang",lang);apply();estimate();}));
 apply();
 const money=n=>new Intl.NumberFormat(lang==="es"?"es-MX":"en-US",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(n);
 const usage=document.getElementById("usage"),period=document.getElementById("period"),zone=document.getElementById("zone"),quote=document.getElementById("quote");
