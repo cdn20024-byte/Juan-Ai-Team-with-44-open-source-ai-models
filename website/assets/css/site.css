@@ -59,3 +59,20 @@ footer{background:#0e2923;color:#e9f1e8;padding:50px 0 25px}footer a{color:#d9ed
   .head.menu-open .menu-icon::before{top:0;transform:rotate(45deg)}
   .head.menu-open .menu-icon::after{top:0;transform:rotate(-45deg)}
 }
+
+/* Calculator and conversion layout */
+.calc-layout{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);gap:24px;align-items:start}
+.calc h2,.calc-results h2{font-size:1.55rem;margin:0 0 18px}
+.calc .field{margin:14px 0}
+.calc-results{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.metric{background:#f2f7ef;border-radius:10px;padding:18px}
+.metric span{display:block;font-size:clamp(1.35rem,3vw,2rem);font-weight:850;color:#287243;line-height:1.2}
+.metric small{display:block;color:var(--muted);margin-top:7px}
+.finance{border:1px solid #b7d5a8;background:#f3f9ed;border-radius:10px;padding:18px;margin:18px 0}
+.finance h3{margin:0 0 10px}.finance p{margin:6px 0}.finance strong{font-size:1.2rem;color:#287243}
+.hero-stat{display:flex;flex-direction:column;gap:12px;text-align:center;color:#fff}
+.hero-stat span{font-size:clamp(3rem,7vw,5rem);font-weight:900;letter-spacing:-.06em;line-height:1}
+.hero-stat small{color:#d9e8dd;max-width:340px}
+@media(max-width:800px){.calc-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.result-grid{grid-template-columns:1fr 1fr}.calc,.calc-results{padding:18px}}
