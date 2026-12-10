@@ -76,3 +76,8 @@ footer{background:#0e2923;color:#e9f1e8;padding:50px 0 25px}footer a{color:#d9ed
 .hero-stat small{color:#d9e8dd;max-width:340px}
 @media(max-width:800px){.calc-layout{grid-template-columns:1fr}}
 @media(max-width:480px){.result-grid{grid-template-columns:1fr 1fr}.calc,.calc-results{padding:18px}}
+
+.photo-visual{position:relative;display:block;padding:0;overflow:hidden;min-height:330px}
+.hero-photo{display:block;width:100%;height:330px;object-fit:cover;border-radius:15px}
+.photo-credit{position:absolute;bottom:8px;right:10px;margin:0;padding:4px 8px;background:#0e2923df;color:#fff;font-size:.72rem;border-radius:4px}
+.photo-credit a{color:#fff}
