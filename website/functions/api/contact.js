@@ -16,7 +16,7 @@ export async function onRequestPost(context) {
   const interest = clean(data.interest, 30), message = clean(data.message, 2000);
   if (clean(data.website, 200)) return json({ ok: true });
   if (!name || !location || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || data.consent !== "yes") return json({ message: "Revisa los campos obligatorios y el consentimiento." }, 400);
-  if (!/^solar|battery|backup|other$/.test(interest)) return json({ message: "Opción no válida." }, 400);
+  if (!["solar", "battery", "backup", "other"].includes(interest)) return json({ message: "Opción no válida." }, 400);
   const token = clean(data["cf-turnstile-response"], 2048);
   if (!token) return json({ message: "Completa la verificación de seguridad." }, 400);
   const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -24,7 +24,7 @@ export async function onRequestPost(context) {
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token, remoteip: request.headers.get("CF-Connecting-IP") || "" })
   });
   const verdict = await verify.json();
-  if (!verdict.success) return json({ message: "No se pudo verificar la solicitud. Inténtalo nuevamente." }, 400);
+  if (!verdict.success || verdict.hostname !== new URL(request.url).hostname) return json({ message: "No se pudo verificar la solicitud. Inténtalo nuevamente." }, 400);
   const text = [
     "Nueva solicitud web — NeXGen Solar", "", "Nombre: " + name, "Correo: " + email,
     "Teléfono: " + (phone || "No indicado"), "Localidad: " + location,
