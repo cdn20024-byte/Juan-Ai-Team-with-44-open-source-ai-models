@@ -32,8 +32,6 @@ function estimate(){
 [usage,period,zone,quote].forEach(el=>el&&el.addEventListener("input",estimate));
 [period,zone].forEach(el=>el&&el.addEventListener("change",estimate));
 estimate();
-const form=document.querySelector("[data-demo-form]");
-if(form)form.addEventListener("submit",e=>{e.preventDefault();const msg=document.getElementById("form-message");if(msg)msg.textContent=lang==="es"?"Demostración únicamente: no se transmitieron datos.":"Demo only: no information was transmitted.";});
 const menuButton=document.querySelector("[data-menu-toggle]"),primaryNav=document.getElementById("primary-navigation"),head=document.querySelector(".head");
 if(menuButton&&primaryNav&&head){
  const closeMenu=()=>{menuButton.setAttribute("aria-expanded","false");head.classList.remove("menu-open");};
