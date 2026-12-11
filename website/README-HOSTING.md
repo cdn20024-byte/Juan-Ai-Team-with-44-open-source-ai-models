@@ -1,41 +1,33 @@
-# NeXGen Solar website — private host-ready working package
+# NeXGen Solar — Cloudflare Pages deployment package
 
-## Preview locally
-From this folder, run:
-`python3 -m http.server 8000 --bind 127.0.0.1`
-Then open http://127.0.0.1:8000/ in the same machine.
+## Hosting target
+Cloudflare Pages Free plan; root directory: `website/`. The temporary project hostname will be `<chosen-project>.pages.dev`; no domain is purchased. Keep `noindex,nofollow` staging protection until the owner approves public launch.
 
-For access from the Windows host to the Xuanji VM, bind to the VM's host-only IP (for example `192.168.56.101`) and open `http://192.168.56.101:8000/`. Stop with Ctrl+C.
+## Deploy from GitHub
+1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
+2. Select repository `cdn20024-byte/Juan-Ai-Team-with-44-open-source-ai-models` and branch `nexgen-solar-import`.
+3. Set root directory to `website`; framework preset None; leave build command blank; build output directory `.`.
+4. Do not deploy until the owner explicitly authorizes it. Do not connect a custom domain.
 
-## Entry point
-Open `index.html`; it forwards to `pages/index.html`.
+## Contact form
+The form posts to Cloudflare Pages Function `/api/contact`, protected by Cloudflare Turnstile and delivered through Resend. It fails closed (HTTP 503) unless all required settings are configured and `PRIVACY_NOTICE_APPROVED=true`.
 
-## Current features
-- Spanish-first static website with ES/EN language toggle.
-- Residential focus for Yucatán and Quintana Roo.
-- Solar sizing estimator based on user-entered CFE kWh and billing period.
-- Battery, installation, process, coverage, FAQ, gallery, about, contact and careers pages.
-- Proposed price catalogue at `pages/precios.html`.
-- WhatsApp and email links.
-- Contact form is deliberately demo-only and does not transmit or store personal data.
-- Staging pages carry noindex/nofollow safeguards.
+Pages → Settings → Variables and Secrets:
+- Secret `RESEND_API_KEY`: Resend API key.
+- Secret `TURNSTILE_SECRET_KEY`: Turnstile secret key.
+- Variable `CONTACT_TO`: lead recipient (proposed: cdn20024@gmail.com; confirm before activation).
+- Variable `CONTACT_FROM`: sender address on a domain verified in Resend.
+- Variable `PRIVACY_NOTICE_APPROVED`: keep unset/false until privacy notice completion and legal review.
 
-## Important before public hosting
-This is a static website package, not a live quote engine or customer CRM. Before launch:
-1. Validate all proposed component and package prices with suppliers and installation costings.
-2. Confirm exact product SKUs, compatibility, stock, warranties and CFE documentation scope.
-3. Approve legal entity, address, tax/invoice treatment, service area and warranty terms.
-4. Replace illustrative stock photography with NeXGen project photographs only when rights and authenticity are confirmed.
-5. Publish a reviewed privacy notice before enabling any form or analytics that collect personal data.
-6. Connect a secure form backend only after privacy, consent, retention and access controls are approved.
-7. Test every page and calculator on target hosting; remove noindex/nofollow only when the owner approves public launch.
-8. Configure HTTPS, backups, security headers, and a content security policy appropriate for the chosen host.
+Replace `REPLACE_WITH_CLOUDFLARE_TURNSTILE_SITE_KEY` in `pages/contacto.html` with the public site key for the final temporary hostname. Configure a Cloudflare rate-limiting/WAF rule for POST `/api/contact`. Verify sender-domain SPF/DKIM. Never put API secrets in source control.
 
-## Commercial pricing
-See `deliverables/proposed-pricing-schedule.md`. Prices are owner-requested planning proposals, not supplier quotes or binding offers. All prices are before 16% IVA unless noted. Do not accept payment based solely on this draft.
+The privacy page is a drafting template with required placeholders. Do not set `PRIVACY_NOTICE_APPROVED=true` while any placeholder remains or before legal review. No database is used; no file uploads are accepted.
 
-## Market research
-See `deliverables/competitive-market-research-2026-12-10.md`. It is a small sample of public advertised offers, not a survey of 100 installers.
+## Stripe and payments
+This static website can use Stripe-hosted Checkout or Payment Links without WordPress/WooCommerce. This repository does NOT contain a live payment link, Stripe API key, checkout endpoint, payment webhook, or active payment button. Those require the registered legal entity, a verified Stripe merchant account, approved quote/prices, contract and deposit milestones, cancellation/refund policy, tax treatment and customer disclosures. Use Stripe-hosted checkout; never collect card details directly on this website. Keep all Stripe secret keys in Cloudflare Pages secrets, never browser JavaScript or Git. Payment integration is a separate next implementation once the merchant account and commercial terms are ready.
 
-## Hosting
-Any static host can serve this folder (for example a conventional web host, object storage static website service, or static-site platform). Upload the contents of `website/` preserving the `pages/` and `assets/` folders. Keep the preview branch private until commercial details and privacy controls are approved.
+## Staging and launch controls
+- No domain purchased or connected.
+- No deployment performed by this repository change.
+- Keep `noindex,nofollow` until public launch is explicitly approved.
+- Review legal identity, privacy, business terms, prices, warranties, supplier availability and translations before accepting customers.
